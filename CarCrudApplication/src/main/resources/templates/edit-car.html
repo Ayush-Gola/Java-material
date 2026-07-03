@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Car</title>
+</head>
+<body>
+<h1>Edit Car</h1>
+<form th:action="@{/cars/edit}" th:object="${car}" method="post">
+    ID: <input type="number" th:field="*{id}" readonly><br>
+    Brand: <input type="text" th:field="*{brand}" required><br>
+    Model: <input type="text" th:field="*{model}" required><br>
+    Price: <input type="number" step="0.01" th:field="*{price}" required><br>
+    <button type="submit">Update</button>
+</form>
+<a href="/cars">Back</a>
+</body>
+</html>
